@@ -172,7 +172,7 @@ async function loadColleges(){
           'address':{'@type':'PostalAddress','addressLocality':it.city||''}
         };
         var r=it.google_rating||it.rating||0;
-        if(r>0)c.aggregateRating={'@type':'AggregateRating','ratingValue':r,'bestRating':5,'ratingCount':it.reviews_count||1};
+        
         return {'@type':'ListItem','position':i+1,'item':c};
       });
       var s=document.createElement('script');s.type='application/ld+json';

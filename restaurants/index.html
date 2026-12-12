@@ -163,7 +163,7 @@ af();
       'priceRange':priceSym[(it.b||1)-1]||'₹',
       'address':{'@type':'PostalAddress','addressLocality':it.c||'','streetAddress':it.a||''}
     };
-    if(it.r){item.aggregateRating={'@type':'AggregateRating','ratingValue':it.r,'bestRating':5,'ratingCount':1};}
+    
     return {'@type':'ListItem','position':i+1,'item':item};
   });
   var s=document.createElement('script');s.type='application/ld+json';

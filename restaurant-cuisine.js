@@ -26,7 +26,7 @@
   var rows = ALL
     .filter(function(r){ return r.c === CITY; })
     .filter(function(r){ return matchCuisine(r) || matchName(r); })
-    .sort(function(a,b){ return (b.r||0) - (a.r||0); });
+    .sort(function(a,b){ return 0; });
 
   function esc(s){return String(s||'').replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
@@ -47,7 +47,7 @@
         'servesCuisine': r.cu,
         'priceRange': r.b===1?'$':r.b===2?'$$':'$$$'
       };
-      if (r.r) item.aggregateRating = {'@type':'AggregateRating','ratingValue': r.r, 'bestRating':5, 'ratingCount':1};
+      
       return {'@type':'ListItem','position': i+1, 'item': item};
     });
     var s = document.createElement('script');
@@ -69,11 +69,11 @@
       var swiggy = 'https://www.swiggy.com/search?query=' + encodeURIComponent(r.n + ' ' + r.c);
       var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.n + ', ' + r.a + ', ' + r.c);
       var cuisines = (r.cu||[]).slice(0,4).map(function(c){return '<span class="cu-tag">'+esc(c)+'</span>'}).join('');
-      var compareData = JSON.stringify({n:r.n, c:'Restaurant', city:r.c, r:r.r, tags:(r.cu||[]).slice(0,2).join(', '), u:window.location.pathname});
+      var compareData = JSON.stringify({n:r.n, c:'Restaurant', city:r.c, tags:(r.cu||[]).slice(0,2).join(', '), u:window.location.pathname});
       return '<div class="rcard">'+
         '<div class="rcard-rank">#'+(i+1)+'</div>'+
         '<button class="rcard-add" title="Add to compare list" data-compare-add=\''+compareData.replace(/'/g, '&#39;')+'\' style="position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--bg-secondary);border:1px solid var(--border);color:var(--text-muted);cursor:pointer;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;transition:all .15s">+</button>'+
-        '<div class="rcard-top" style="padding-right:36px"><div class="rcard-name">'+esc(r.n)+'</div><div class="rcard-rating">★ '+r.r+'</div></div>'+
+        '<div class="rcard-top" style="padding-right:36px"><div class="rcard-name">'+esc(r.n)+'</div></div>'+
         '<div class="rcard-meta">'+esc(r.a)+' · '+budget+'</div>'+
         '<div class="rcard-cuisines">'+cuisines+'</div>'+
         '<div class="rcard-actions">'+

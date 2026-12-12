@@ -37,7 +37,7 @@
         'servesCuisine': r.cu,
         'priceRange': r.b===1?'$':r.b===2?'$$':'$$$'
       };
-      if (r.r) item.aggregateRating = {'@type':'AggregateRating','ratingValue': r.r, 'bestRating':5, 'ratingCount':1};
+      
       return {'@type':'ListItem','position': i+1, 'item': item};
     });
     var s = document.createElement('script');
@@ -81,14 +81,13 @@
       return;
     }
     grid.innerHTML = filtered.map(function(r){
-      var stars = '★'.repeat(Math.round(r.r)) + '☆'.repeat(5-Math.round(r.r));
       var budget = r.b===1?'₹':r.b===2?'₹₹':'₹₹₹';
       var zomato = 'https://www.zomato.com/' + (r.z || (r.n.toLowerCase().replace(/\s+/g,'-')+'-'+r.c.toLowerCase()));
       var swiggy = 'https://www.swiggy.com/search?query=' + encodeURIComponent(r.n + ' ' + r.c);
       var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.n + ', ' + r.a + ', ' + r.c);
       var cuisines = (r.cu||[]).slice(0,3).map(function(c){return '<span class="cu-tag">'+esc(c)+'</span>'}).join('');
       return '<div class="rcard">'+
-        '<div class="rcard-top"><div class="rcard-name">'+esc(r.n)+'</div>'+(r.r?'<div class="rcard-rating">★ '+r.r+'</div>':'')+'</div>'+
+        '<div class="rcard-top"><div class="rcard-name">'+esc(r.n)+'</div></div>'+
         '<div class="rcard-meta">'+esc(r.a)+' · '+budget+'</div>'+
         '<div class="rcard-cuisines">'+cuisines+'</div>'+
         '<div class="rcard-actions">'+

@@ -105,7 +105,7 @@ async function load(){
     document.querySelector('link[rel="canonical"]').setAttribute('href',canonicalUrl);
     // JSON-LD EducationalOrganization schema
     const jsonLd={'@context':'https://schema.org','@type':'CollegeOrUniversity','name':name,'description':c.description||('College in '+(c.city||'India')),'url':canonicalUrl,'address':{'@type':'PostalAddress','addressLocality':c.city||'','addressCountry':'IN'}};
-    if(c.google_rating||c.rating) jsonLd['aggregateRating']={'@type':'AggregateRating','ratingValue':c.google_rating||c.rating,'bestRating':5,'ratingCount':c.reviews_count||1};
+    
     const ldScript=document.createElement('script');ldScript.type='application/ld+json';ldScript.text=JSON.stringify(jsonLd);document.head.appendChild(ldScript);
     const bcScript=document.createElement('script');bcScript.type='application/ld+json';bcScript.text=JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':'https://wibest.in'},{'@type':'ListItem','position':2,'name':'Colleges','item':'https://wibest.in/colleges/'},{'@type':'ListItem','position':3,'name':name,'item':canonicalUrl}]});document.head.appendChild(bcScript);
     render(id,c,autoEnquire);
