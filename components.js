@@ -42,7 +42,7 @@
       { href: '/compare/ai/',   label: 'AI Compare' },
       { href: '/quiz/',         label: 'Phone Quiz' },
       { href: '/compare',       label: 'Compare side-by-side' },
-      { href: '/price-finder',  label: 'Price Finder' }
+      { href: '/price-finder/',  label: 'Price Finder' }
     ]},
     { title: 'Money', items: [
       { href: '/finance/best-card-to-use/', label: 'Which Card to Use 🆕' },
